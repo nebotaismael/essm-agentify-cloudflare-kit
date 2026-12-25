@@ -37,7 +37,7 @@
     "reason": "This is a static Open Agentic Web bundle served with CORS."
   },
   "theme": {
-    "primary": "#1d4ed8"
+    "primary": "#111113"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",

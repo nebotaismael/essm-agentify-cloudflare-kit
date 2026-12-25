@@ -202,7 +202,7 @@ export function generateAgenticBundle(config = {}) {
       reason: "This is a static Open Agentic Web bundle served with CORS.",
     },
     theme: {
-      primary: "#1d4ed8",
+      primary: "#111113",
     },
     linking: {
       protocol: "nsdeploy-link/v1",
@@ -633,74 +633,93 @@ export function registerActions(actions) {
 }
 `;
 
-  // 11. styles.css
-  const stylesCss = `:root {
+  // 11. styles.css (Editorial alabaster + obsidian studio design using shared local Geist/Geist Mono/Sora)
+  const stylesCss = `@font-face { font-family: "Geist"; src: url("./fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("./fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Sora"; src: url("./fonts/sora.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
   color-scheme: light;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --fg: #0f172a;
-  --muted: #475569;
-  --border: #e2e8f0;
-  --primary: #1d4ed8;
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #111113;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
+  --line: #e5e5e2;
+  --line-strong: #d4d4cf;
+  --accent: #0055ff;
+  --font-display: "Sora", "Geist", system-ui, sans-serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
-header.hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; border-radius: 16px; padding: 28px; margin-bottom: 24px; }
-header.hero .badge { display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
-header.hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); }
-header.hero p { margin: 0 0 14px; color: #dbeafe; max-width: 760px; }
-header.hero a { color: #93c5fd; font-weight: 600; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
-.card h2 { margin: 0 0 10px; font-size: 18px; }
-.muted { color: var(--muted); font-size: 14px; }
-form label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
-form input, form textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
-form button { margin-top: 12px; background: var(--primary); color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
-.assistant { margin-top: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
-.assistant-note { font-size: 13px; color: var(--muted); }
+body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink); font-size: 13.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.topbar-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+.topbar-nav { display: flex; align-items: center; gap: 14px; font-size: 12.5px; }
+.topbar-nav a { color: var(--ink-secondary); text-decoration: none; font-weight: 500; }
+.topbar-nav a:hover { color: var(--ink); }
+.topbar-nav a.nav-cta { padding: 6px 11px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 64px; }
+.masthead { padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 10px; }
+.masthead h1 { font-family: var(--font-display); margin: 0 0 10px; font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; max-width: 780px; }
+.masthead p { margin: 0; font-size: 15px; color: var(--ink-secondary); max-width: 680px; line-height: 1.55; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; margin-bottom: 26px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.card h2 { margin: 0 0 12px; font-family: var(--font-display); font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; }
+.card h3 { margin: 16px 0 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+#capabilities-list { margin: 0 0 14px; padding-left: 18px; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 6px; }
+.pricing-line { padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; font-family: var(--font-mono); font-size: 12px; margin: 12px 0; }
+.muted { color: var(--ink-muted); font-size: 13px; }
+form label { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-secondary); margin: 10px 0 4px; }
+form input, form textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--ink); font: 400 13px var(--font-sans); }
+form input:focus, form textarea:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+form button { margin-top: 12px; background: var(--ink); color: #fff; border: 0; border-radius: 6px; padding: 9px 15px; font: 600 12.5px var(--font-sans); cursor: pointer; width: 100%; }
+form button:hover { background: #27272a; }
+.assistant { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.assistant-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.assistant-head h2 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+.assistant-note { font-size: 12.5px; color: var(--ink-muted); margin: 3px 0 0; }
+#assistant-status { font-family: var(--font-mono); font-size: 11px; color: var(--ink-secondary); background: var(--bg); border: 1px solid var(--line); padding: 4px 9px; border-radius: 6px; }
 #agent-app {
-  --ns-font: system-ui, sans-serif;
+  --ns-font: var(--font-sans);
   --ns-bg: #ffffff;
-  --ns-fg: #1f2328;
-  --ns-primary: #1d4ed8;
-  --ns-accent: #1d4ed8;
-  --ns-border: #d0d7de;
-  --ns-panelbg: #ffffff;
-  --ns-msgbg: #f1f5f9;
-  --ns-muted: #475569;
+  --ns-fg: #111113;
+  --ns-primary: #111113;
+  --ns-accent: #0055ff;
+  --ns-border: #e5e5e2;
+  --ns-panelbg: #fafaf8;
+  --ns-msgbg: #f3f3f0;
+  --ns-muted: #71717a;
 }
-.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 640px; }
-#agent-app .ns-chat { background: var(--ns-bg); }
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; margin-top: 12px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 540px; }
+#agent-app .ns-header { border-bottom: 1px solid var(--line) !important; flex-wrap: wrap; }
+#agent-app .ns-chat { background: var(--ns-bg) !important; border-radius: 8px !important; }
 #agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
-#agent-app .ns-header { flex-wrap: wrap; }
 #agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
-#agent-app .ns-w-label { font-family: inherit; }
-#agent-app .ns-widget label { margin: 0; }
-#agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
-#agent-app .ns-w-toggle { font-size: 13px; }
 #agent-app button { margin: 0; }
-#agent-app .ns-w-choice { color: var(--ns-fg); }
-#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-consent { background: #fffbeb !important; }
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
 #agent-app .ns-msg { overflow-wrap: break-word; }
 #agent-app .ns-consent-actions { flex-wrap: wrap; }
 #agent-app .ns-consent-actions button { white-space: nowrap; }
-body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
-body > dialog button { margin-right: 8px; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-.assistant-review { max-width: 600px; width: 88%; border: 1px solid #94a3b8; border-radius: 12px; padding: 24px; }
-.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 6px 16px; margin: 12px 0; }
-.assistant-review dt { font-weight: 600; }
-.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
-.assistant-review .assistant-decline { background: transparent; color: #0f172a; border: 1px solid #64748b; }
-@media (max-width: 780px) { .assistant-panels { grid-template-columns: 1fr; } }
+body > dialog h2 { margin: 0 0 10px; font: 700 17px var(--font-display); }
+body > dialog button { margin-right: 8px; padding: 8px 14px; border-radius: 6px; cursor: pointer; font: 600 12.5px var(--font-sans); border: 0; background: var(--ink); color: #fff; }
+.assistant-review { max-width: 560px; width: 90%; border: 1px solid var(--line-strong); border-radius: 12px; padding: 22px; box-shadow: 0 24px 64px rgba(17,17,19,0.18); }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 6px 16px; margin: 12px 0; font-size: 13px; }
+.assistant-review dt { font-weight: 600; color: var(--ink-secondary); }
+.assistant-review dd { margin: 0; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: #fff; color: var(--ink); border: 1px solid var(--line-strong); }
+@media (max-width: 860px) { .grid, .assistant-panels { grid-template-columns: 1fr; } }
 `;
 
   // 12. index.html (ZERO inline scripts)
   const pricingHtml = pricing
-    ? `<p><strong>Starter Pricing:</strong> ${pricing.min_upfront_usd != null ? `$${escapeHtmlText(pricing.min_upfront_usd)} upfront` : "Contact"}${pricing.min_monthly_usd != null ? ` / $${escapeHtmlText(pricing.min_monthly_usd)}/mo` : ""}${pricing.min_upfront_xaf != null ? ` (${escapeHtmlText(Number(pricing.min_upfront_xaf).toLocaleString("en-US"))} XAF upfront)` : ""}</p>`
+    ? `<p class="pricing-line"><strong>Starter Pricing:</strong> ${pricing.min_upfront_usd != null ? `$${escapeHtmlText(pricing.min_upfront_usd)} upfront` : "Contact"}${pricing.min_monthly_usd != null ? ` / $${escapeHtmlText(pricing.min_monthly_usd)}/mo` : ""}${pricing.min_upfront_xaf != null ? ` · ${escapeHtmlText(Number(pricing.min_upfront_xaf).toLocaleString("en-US"))} XAF` : ""}</p>`
     : "";
 
   const indexHtml = `<!doctype html>
@@ -708,37 +727,50 @@ body > dialog button { margin-right: 8px; padding: 9px 16px; border-radius: 8px;
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${escapeHtmlText(siteTitle)} — Open Agentic Website</title>
+    <title>${escapeHtmlText(siteTitle)}</title>
     <meta name="description" content="${escapeHtmlText(description)}">
     <link rel="stylesheet" href="./styles.css">
     <script type="module" src="./app.js"></script>
     <script type="module" src="./site.js"></script>
   </head>
   <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="./" class="brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#111113"/>
+            <path d="M7.5 16.5L12 6.5L16.5 16.5M9.2 13.2H14.8" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>${escapeHtmlText(siteTitle)}</span>
+        </a>
+        <nav class="topbar-nav" aria-label="Links">
+          <a href="${escapeHtmlText(sourceUrl)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>
+          <a href="https://agentify.essm.cloud/" class="nav-cta">Agentify Studio</a>
+        </nav>
+      </div>
+    </header>
+
     <div class="wrap">
-      <header class="hero">
-        <span class="badge">${mode === "url_companion" ? "Open Agentic Companion" : "ESSM Agentic App"} · BYO-Key</span>
+      <section class="masthead">
+        <div class="eyebrow">${mode === "url_companion" ? "Open Agentic Companion" : "ESSM Agentic App"} · BYO-Key</div>
         <h1>${escapeHtmlText(siteTitle)}</h1>
         <p>${escapeHtmlText(description)}</p>
-        <a href="${escapeHtmlText(sourceUrl)}" target="_blank" rel="noopener noreferrer">Official site &rarr;</a>
-        &nbsp;·&nbsp;
-        <a href="https://agentify.essm.cloud/">Built with ESSM Agentify Studio</a>
-      </header>
+      </section>
 
       <div class="grid">
         <section class="card">
-          <h2>Key Capabilities</h2>
+          <h2>Capabilities</h2>
           <ul id="capabilities-list"></ul>
           ${pricingHtml}
           <p class="muted">${escapeHtmlText(excerpt.slice(0, 420))}</p>
         </section>
 
         <section class="card">
-          <h2>Demo Inquiry (Browser-Local)</h2>
+          <h2>Demo Inquiry</h2>
           <form id="demo-inquiry-form">
             <label for="req-name">Your name</label>
             <input id="req-name" name="requesterName" type="text" required maxlength="80" placeholder="Jane Doe">
-            <label for="req-topic">What would you like to explore?</label>
+            <label for="req-topic">Topic or workflow</label>
             <textarea id="req-topic" name="topic" rows="3" required maxlength="200" placeholder="Workflow overview, pricing, or integration"></textarea>
             <button type="submit">Save Demo Inquiry</button>
           </form>
@@ -751,9 +783,13 @@ body > dialog button { margin-right: 8px; padding: 9px 16px; border-radius: 8px;
       </div>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask ${escapeHtmlText(siteTitle)}</h2>
-        <p class="assistant-note">Your messages and this page's data go only to the AI provider you choose in AI model settings below. You confirm anything that cannot be undone before it happens.</p>
-        <p id="assistant-status" role="status">Connecting the assistant…</p>
+        <div class="assistant-head">
+          <div>
+            <h2 id="assistant-heading">Assistant</h2>
+            <p class="assistant-note">Runs in your browser using your own API key. Keys are never sent to this host. Actions that cannot be undone require confirmation first.</p>
+          </div>
+          <span id="assistant-status" role="status">Connecting…</span>
+        </div>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
