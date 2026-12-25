@@ -564,7 +564,7 @@ export class AssistantMount {
         setField(keyEl, "");
       }
       setField(routerEl, "https://api.deepseek.com/v1");
-      setField(modelEl, "deepseek-chat");
+      setField(modelEl, "deepseek-flash");
       setField(nameEl, "DeepSeek");
       let el = routerEl ? routerEl.parentElement : null;
       while (el && el !== root) {
@@ -572,7 +572,7 @@ export class AssistantMount {
         el = el.parentElement;
       }
       if (hintEl) {
-        hintEl.textContent = "DeepSeek selected (deepseek-chat). Paste your DeepSeek API key above and click Save and start.";
+        hintEl.textContent = "DeepSeek selected (deepseek-flash). Paste your DeepSeek API key above and click Save and start.";
       }
       if (keyEl) keyEl.focus();
     };
