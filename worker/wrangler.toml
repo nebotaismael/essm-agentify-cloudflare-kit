@@ -1,0 +1,8 @@
+# Cloudflare Worker template for Open Agentic Web hosting (CORS + strict CSP + SSRF-safe inspect + KV publish)
+name = "agentify-web-host"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "AGENTIC_BUNDLES"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

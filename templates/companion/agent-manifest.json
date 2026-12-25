@@ -1,0 +1,75 @@
+{
+  "brand": "Example Companion Assistant",
+  "networks": [
+    {
+      "name": "example_companion",
+      "front_man": "example_companion_assistant",
+      "hocon": "./example_companion.network.json",
+      "description": "Ask the Example Companion assistant about services, details, and supported actions.",
+      "tags": [
+        "agentified-website",
+        "url-companion"
+      ],
+      "sample_queries": [
+        "What does Example Companion offer?",
+        "Share the key capabilities and official links for Example Companion.",
+        "Can you process live credit card payments directly?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "example_companion",
+    "front_man": "example_companion_assistant",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle served with CORS."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "example_companion",
+        "front_man": "example_companion_assistant",
+        "aliases": [
+          "example_companion",
+          "example_companion_assistant"
+        ],
+        "url": "example_companion"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_overview"
+    ]
+  }
+}

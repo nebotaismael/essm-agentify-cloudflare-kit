@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "example_companion",
+      "front_man": "example_companion_assistant",
+      "aliases": [
+        "example_companion",
+        "example_companion_assistant"
+      ],
+      "url": "example_companion"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "example_companion",
+  "front_man": "example_companion_assistant",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle served with CORS."
+}

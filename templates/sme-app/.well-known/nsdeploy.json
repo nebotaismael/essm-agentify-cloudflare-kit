@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "example_sme",
+      "front_man": "example_sme_assistant",
+      "aliases": [
+        "example_sme",
+        "example_sme_assistant"
+      ],
+      "url": "example_sme"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Example Companion — Open Agentic Website</title>
+    <meta name="description" content="Ask the Example Companion assistant about services, details, and supported actions.">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <span class="badge">Open Agentic Companion · BYO-Key</span>
+        <h1>Example Companion</h1>
+        <p>Ask the Example Companion assistant about services, details, and supported actions.</p>
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer">Official site &rarr;</a>
+        &nbsp;·&nbsp;
+        <a href="https://agentify.essm.cloud/">Built with ESSM Agentify Studio</a>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Key Capabilities</h2>
+          <ul id="capabilities-list"></ul>
+          
+          <p class="muted">Ask the Example Companion assistant about services, details, and supported actions.</p>
+        </section>
+
+        <section class="card">
+          <h2>Demo Inquiry (Browser-Local)</h2>
+          <form id="demo-inquiry-form">
+            <label for="req-name">Your name</label>
+            <input id="req-name" name="requesterName" type="text" required maxlength="80" placeholder="Jane Doe">
+            <label for="req-topic">What would you like to explore?</label>
+            <textarea id="req-topic" name="topic" rows="3" required maxlength="200" placeholder="Workflow overview, pricing, or integration"></textarea>
+            <button type="submit">Save Demo Inquiry</button>
+          </form>
+          <p id="inquiry-status" class="muted" role="status"></p>
+          <h3>Saved Notes</h3>
+          <div id="saved-notes"></div>
+          <h3>Recorded Demo Inquiries</h3>
+          <div id="saved-requests"></div>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Example Companion</h2>
+        <p class="assistant-note">Your messages and this page's data go only to the AI provider you choose in AI model settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
