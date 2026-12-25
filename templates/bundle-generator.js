@@ -482,7 +482,7 @@ export class App {
     name: ${JSON.stringify(a.name)},
     description: ${JSON.stringify(a.description)},
     effect: ${JSON.stringify(a.effect)},
-    inputSchema: ${JSON.stringify({ type: "object", properties: props, required, additionalProperties: true })},
+    inputSchema: ${JSON.stringify({ type: "object", properties: props, required, additionalProperties: false })},
     execute: ${execLine},
   });`;
   }).join("\n\n");
