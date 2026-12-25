@@ -531,6 +531,7 @@ export class AssistantMount {
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
         : "Assistant connected to this page.";
       if (!needsKey) AssistantMount.greet();
+      AssistantMount.attachDeepSeekPreset();
       return booted.engine;
     } catch (err) {
       status.textContent = "The assistant could not load. You can still use the page directly.";
@@ -542,6 +543,66 @@ export class AssistantMount {
   static greet() {
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
     if (first) first.textContent = AssistantMount.GREETING;
+  }
+
+  static attachDeepSeekPreset() {
+    const root = document.querySelector("#agent-app");
+    if (!root) return;
+    const OTHER_PREFIXES = ["otk_", "AIza", "AQ.", "gsk_", "sk-or-v1-", "sk-proj-", "sk-svcacct-", "sk-ant-"];
+    const setField = (el, val) => {
+      if (!el) return;
+      el.value = val;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    const selectDeepSeek = () => {
+      const keyEl = root.querySelector("#ns-key");
+      const routerEl = root.querySelector("#ns-router");
+      const modelEl = root.querySelector("#ns-model");
+      const nameEl = root.querySelector("#ns-profile-name");
+      const hintEl = root.querySelector("#ns-router-hint");
+      if (keyEl && OTHER_PREFIXES.some((p) => keyEl.value.trim().startsWith(p))) {
+        setField(keyEl, "");
+      }
+      setField(routerEl, "https://api.deepseek.com/v1");
+      setField(modelEl, "deepseek-chat");
+      setField(nameEl, "DeepSeek");
+      let el = routerEl ? routerEl.parentElement : null;
+      while (el && el !== root) {
+        if (el.tagName === "DETAILS") el.open = true;
+        el = el.parentElement;
+      }
+      if (hintEl) {
+        hintEl.textContent = "DeepSeek selected (deepseek-chat). Paste your DeepSeek API key above and click Save and start.";
+      }
+      if (keyEl) keyEl.focus();
+    };
+    const providers = root.querySelector(".ns-key-providers");
+    if (providers && !providers.querySelector('[data-essm-provider="DeepSeek"]')) {
+      const a = document.createElement("a");
+      a.href = "https://platform.deepseek.com/api_keys";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.dataset.essmProvider = "DeepSeek";
+      a.append(document.createTextNode("DeepSeek "));
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      const note = document.createElement("small");
+      note.textContent = "Low-cost API";
+      a.append(arrow, note);
+      a.addEventListener("click", selectDeepSeek);
+      providers.append(a);
+    }
+    const applyBtn = root.querySelector("#ns-apply");
+    if (applyBtn && applyBtn.parentElement && !root.querySelector("#essm-use-deepseek")) {
+      const btn = document.createElement("button");
+      btn.id = "essm-use-deepseek";
+      btn.type = "button";
+      btn.className = "ghost";
+      btn.textContent = "Use DeepSeek";
+      btn.addEventListener("click", selectDeepSeek);
+      applyBtn.parentElement.append(btn);
+    }
   }
 
   static async review(items) {
