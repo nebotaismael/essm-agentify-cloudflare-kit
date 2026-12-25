@@ -48,6 +48,9 @@ node scripts/verify-all.mjs https://agentify.yourdomain.com/ /path/to/agentic-we
 - Studio: <https://agentify.essm.cloud/>
 - Diagnostic Lab Showcase: <https://lab.agentic.essm.cloud/>
 - Pharmacy Showcase: <https://pharmacy.agentic.essm.cloud/>
+- A2A Agent Card: <https://agentify.essm.cloud/.well-known/agent.json>
+- NANDA Index (Active, Domain Verified — `urn:air:agentify.essm.cloud:agent:studio_guide`): <https://api.nandaindex.org/api/v1/resolve?locator=urn:air:agentify.essm.cloud:agent:studio_guide>
+- Official Registry PR: <https://github.com/cognizant-ai-labs/agentic-web/pull/410>
 
 ## License
 
