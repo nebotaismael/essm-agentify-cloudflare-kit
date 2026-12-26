@@ -1,9 +1,7 @@
 // Read-only cross-origin bridge actions for Example SME App
 import { SITE_DATA } from "../site-data.js";
 
-const CALLERS = [
-  "https://agentify.essm.cloud"
-];
+const CALLERS = ["*"];
 
 export function registerActions(actions) {
   actions.register({

@@ -664,13 +664,12 @@ if (typeof window !== "undefined") {
 }
 `;
 
-  // 10. bridge/bridge-actions.js (READ-ONLY shared reads only!)
-  const bridgeCallerList = ["https://agentify.essm.cloud", ...allowedPeers];
-  const uniqueBridgeCallers = [...new Set(bridgeCallerList)];
+  // 10. bridge/bridge-actions.js (READ-ONLY public shared reads open to any origin!)
   const bridgeActionsJs = `// Read-only cross-origin bridge actions for ${siteTitle}
+// Shares ONLY public overview metadata with any Open Agentic Web origin.
 import { SITE_DATA } from "../site-data.js";
 
-const CALLERS = ${JSON.stringify(uniqueBridgeCallers, null, 2)};
+const CALLERS = ["*"];
 
 export function registerActions(actions) {
   actions.register({
